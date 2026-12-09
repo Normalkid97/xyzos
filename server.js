@@ -1,3 +1,4 @@
+import { httpServerHandler } from "cloudflare:node";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -30,3 +31,4 @@ server.on("upgrade", (req, socket, head) => {
 server.listen(port, "0.0.0.0", () => {
   console.log(`Ultraviolet proxy app listening on http://localhost:${port}`);
 });
+export default httpServerHandler({ port: 3000 });
